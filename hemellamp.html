@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hemellamp – voorbeeld</title>
+<meta name="claude:search" content="Voorbeeld van een lamp met schuifbare gekleurde vormen die zon, maan en planeten voorstellen. Twaalf maandkaarten voor 2027 tonen waar je elke vorm plaatst, en overlappende kleuren mengen tot een nieuwe lichtkleur. Bevat een digitale versie waarin je zelf de standen instelt. Lijkt op een astrolabium of kleurenfilterlamp.">
+<style>
+:root{--bg:#E9E6E0;--ink:#25252A;--paper:#FBFAF7;--line:#C9C5BC;--accent:#B8482A;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1B1B1F;--ink:#EDEAE4;--paper:#26262B;--line:#3A3A40;--accent:#E07A55;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1B1B1F;--ink:#EDEAE4;--paper:#26262B;--line:#3A3A40;--accent:#E07A55;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Bricolage Grotesque",system-ui,sans-serif}
+main{max-width:1000px;margin:0 auto;padding:24px 16px 48px}
+h1{font-size:2rem;line-height:1.1;margin:0 0 4px;letter-spacing:-.02em}
+h2{font-size:1.2rem;margin:0 0 8px}
+p{margin:0 0 12px;max-width:64ch}
+nav{display:flex;gap:6px;flex-wrap:wrap;margin:16px 0 20px}
+button{font:inherit;color:var(--ink)}
+nav button,.btn{border:2px solid var(--ink);background:transparent;padding:7px 13px;border-radius:999px;cursor:pointer}
+nav button[aria-selected="true"],.btn.on{background:var(--ink);color:var(--bg)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+section[hidden]{display:none}
+.grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:start}
+@media (max-width:760px){.grid{grid-template-columns:1fr}}
+svg{width:100%;height:auto;display:block}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.card{background:#FBFAF7;color:#25252A;border:2px dashed #9a958a;border-radius:6px;padding:10px}
+.card h3{margin:0 0 6px;font-size:1.05rem;display:flex;justify-content:space-between}
+.card h3 span{font-weight:400;font-size:.78rem;color:#6b675f}
+.card ul{list-style:none;margin:6px 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:2px 10px;font-size:.82rem}
+.card .mn{font-size:.82rem;border-top:1px solid #c9c5bc;padding-top:5px}
+.card.back{background:#F1EEE6}.card .bt{margin:6px 0 0;font-size:.82rem}.card .hs{margin:6px 0 0;font-size:.85rem}
+.chip{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:5px;vertical-align:-1px;border:1px solid rgba(0,0,0,.3)}
+.months{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:12px}
+.months button{border:2px solid var(--line);background:var(--paper);border-radius:8px;padding:6px 2px;cursor:pointer}
+.months button[aria-pressed="true"]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+.sl{display:grid;grid-template-columns:104px 1fr 54px;align-items:center;gap:6px;margin:4px 0;font-size:.9rem}
+.sl input{width:100%;accent-color:var(--accent)}
+.ok{color:#2E8B57;font-weight:700}
+.read{background:var(--paper);border:2px solid var(--line);border-radius:12px;padding:12px 14px;margin:12px 0}
+ol.st{padding-left:20px;font-size:.92rem}
+.nt{font-size:.85rem;opacity:.8}
+</style>
+</head>
+<body>
+<main>
+<h1>Hemellamp</h1>
+<p>Zeven gekleurde vormen schuiven voor een lichtbron. Elke vorm is een hemellichaam en zijn plek is de plek aan de sterrenhemel. Waar vormen overlappen, mengen de kleuren.</p>
+<nav role="tablist">
+<button role="tab" aria-selected="true" data-t="obj">Het object</button>
+<button role="tab" aria-selected="false" data-t="kaart">Maandkaarten 2027</button>
+<button role="tab" aria-selected="false" data-t="dig">Digitale versie</button>
+</nav>
+
+<section id="obj">
+<div class="grid">
+<div><svg id="s0" viewBox="0 0 600 270" role="img" aria-label="Hemellamp met zeven gekleurde schuifbare vormen voor een verlicht venster"></svg>
+<p class="nt" style="margin-top:8px">Voorbeeld: de stand van 1 januari 2027. De liniaal onderaan loopt van 0 tot 12.</p></div>
+<div><h2>Zo bouw je het</h2>
+<ol class="st">
+<li>Maak een kartonnen doos of kader met een lange smalle opening aan de voorkant (ongeveer 30 × 10 cm). Plak een witte bakpapierstrook achter de opening om het licht te verspreiden.</li>
+<li>Zet de smartphone-zaklamp of een LED-lampje in de doos.</li>
+<li>Knip zeven vormen uit gekleurd cellofaan of een plastic map en plak elk op een kartonnen strookje.</li>
+<li>Maak per vorm een gleuf van karton, zodat je de strookjes los voor de opening kunt schuiven.</li>
+<li>Teken een liniaal van 0 tot 12 onder de opening, elke eenheid 3 cm.</li>
+</ol></div>
+</div>
+</section>
+
+<section id="kaart" hidden>
+<p>Zet het <strong>middelpunt</strong> van elke vorm op het getal op de liniaal. De kaarten tonen ook hoe de lamp dan ongeveer kleurt. Elke kaart heeft een achterkant (het kaartje ernaast) met de hemel van bovenaf.</p>
+<div class="cards" id="cards"></div>
+<p class="nt" style="margin-top:12px">Posities zijn berekend voor de 1e van de maand om 12:00 UTC, gezien vanaf de aarde (de lamp is de aarde). 0 tot 12 is een volledige cirkel van de hemel; 12 en 0 sluiten op elkaar aan. Zonnetekens en karaktertrekken op de achterkant komen uit de astrologie: dat is traditie, geen wetenschap en geen voorspelling.</p>
+</section>
+
+<section id="dig" hidden>
+<div class="grid">
+<div><svg id="s1" viewBox="0 0 600 270" role="img" aria-label="Jouw opstelling van de hemellamp"></svg></div>
+<div>
+<h2>Kies een maandkaart</h2>
+<div class="months" id="mo"></div>
+<div id="sl"></div>
+<div class="read" id="rd" aria-live="polite"></div>
+<div class="row"><button class="btn" id="show">Toon oplossing</button> <button class="btn" id="clr">Schuif alles naar 0</button></div>
+</div>
+</div>
+</section>
+</main>
+<script>
+const B=[['Zon','#F0A92B','c',55],['Maan','#A9D3C4','c',40],['Mercurius','#B7A0D8','p',70],['Venus','#E58AA6','p',90],['Mars','#C4532D','p',110],['Jupiter','#6FA0D8','p',130],['Saturnus','#8DBF7A','p',150]];
+const M=['Januari','Februari','Maart','April','Mei','Juni','Juli','Augustus','September','Oktober','November','December'];
+const D=[[9.3,7.0,9.3,7.8,5.3,4.9,0.3],[10.4,8.5,11.0,8.9,5.2,4.8,0.3],[11.3,8.8,10.7,10.0,4.9,4.6,0.4],[0.4,10.3,11.6,11.2,4.7,4.6,0.6],[1.4,11.3,1.5,0.4,4.8,4.6,0.7],[2.3,0.9,3.1,1.7,5.2,4.7,0.8],[3.3,2.1,2.9,2.9,5.7,4.8,0.9],[4.3,3.9,3.9,4.2,6.3,5.0,0.9],[5.3,5.6,5.9,5.5,7.0,5.3,0.9],[6.3,6.9,7.1,6.7,7.6,5.5,0.8],[7.3,8.5,6.7,8.0,8.4,5.7,0.8],[8.3,9.6,8.1,9.2,9.1,5.8,0.7]];
+const f=v=>v.toFixed(1).replace('.',',');
+function phase(p){const e=((p[1]-p[0])%12+12)%12;
+ return e<.5||e>11.5?'nieuwe maan':e<2.5?'wassende sikkel':e<3.5?'eerste kwartier':e<5.5?'wassende maan':e<6.5?'volle maan':e<8.5?'afnemende maan':e<9.5?'laatste kwartier':'afnemende sikkel';}
+let n=0;
+function draw(el,p,full){const id='c'+(n++),X=30,W=540,U=45;let g='<defs><clipPath id="'+id+'"><rect x="30" y="30" width="540" height="160" rx="6"/></clipPath></defs>';
+ if(full)g+='<rect x="8" y="8" width="584" height="254" rx="12" fill="#B58A5A"/>';
+ g+='<rect x="30" y="30" width="540" height="160" rx="6" fill="#FFF3D6"/><g clip-path="url(#'+id+')" style="isolation:isolate">';
+ B.forEach((b,i)=>{[-W,0,W].forEach(o=>{const cx=X+p[i]*U+o;
+  g+=b[2]=='c'?'<circle cx="'+cx+'" cy="110" r="'+b[3]+'" fill="'+b[1]+'" style="mix-blend-mode:multiply" opacity=".92"/>':'<rect x="'+(cx-35)+'" y="'+(110-b[3]/2)+'" width="70" height="'+b[3]+'" rx="16" fill="'+b[1]+'" style="mix-blend-mode:multiply" opacity=".92"/>';});});
+ g+='</g><rect x="30" y="30" width="540" height="160" rx="6" fill="none" stroke="#00000066" stroke-width="3"/>';
+ if(full){for(let i=0;i<=12;i++)g+='<line x1="'+(X+i*U)+'" x2="'+(X+i*U)+'" y1="198" y2="212" stroke="#25252A" stroke-width="2"/><text x="'+(X+i*U)+'" y="230" text-anchor="middle" font-size="14" fill="#25252A" font-family="sans-serif">'+i+'</text>';
+  B.forEach((b,i)=>{g+='<circle cx="'+(X+p[i]*U)+'" cy="'+(244+(i%2)*0)+'" r="5" fill="'+b[1]+'" stroke="#25252A"/>';});}
+ el.innerHTML=g;}
+draw(document.getElementById('s0'),D[0],true);
+document.getElementById('cards').innerHTML=D.map((p,m)=>'<div class="card"><h3>'+M[m]+'<span>1 jan 2027 stijl</span></h3><svg id="k'+m+'" viewBox="0 0 600 220"></svg><ul>'+B.map((b,i)=>'<li><span><span class="chip" style="background:'+b[1]+'"></span>'+b[0]+'</span><strong>'+f(p[i])+'</strong></li>').join('')+'</ul><div class="mn">Maan: '+phase(p)+'</div></div><div class="card back"><h3>'+M[m]+'<span>achterkant</span></h3><svg id="b'+m+'" viewBox="0 0 300 245" role="img" aria-label="De hemel van bovenaf in '+M[m].toLowerCase()+'"></svg><p class="hs">'+hor(m)+'</p><p class="bt">Je kijkt vanaf de aarde (blauw, in het midden) naar zon, maan en planeten. De cirkel is de hemel rondom jou. Op de lamp is die cirkel rechtgetrokken tot de liniaal van 0 tot 12.</p></div>').join('');
+D.forEach((p,m)=>{const s=document.getElementById('k'+m);draw(s,p,false);s.setAttribute('viewBox','0 20 600 180');s.previousSibling;document.querySelector('#k'+m).parentNode.querySelector('h3 span').textContent='1 '+M[m].toLowerCase()+' 2027';});
+function hor(m){const Z=['Ram','Stier','Tweelingen','Kreeft','Leeuw','Maagd','Weegschaal','Schorpioen','Boogschutter','Steenbok','Waterman','Vissen'],T=['moedig, ondernemend','rustig, zintuiglijk','nieuwsgierig, spraakzaam','gevoelig, zorgzaam','trots, warm','precies, behulpzaam','evenwichtig, sociaal','intens, gedreven','avontuurlijk, optimistisch','ambitieus, volhardend','origineel, onafhankelijk','dromerig, empathisch'],S=[[9,10,20],[10,11,19],[11,0,21],[0,1,20],[1,2,21],[2,3,22],[3,4,23],[4,5,23],[5,6,23],[6,7,24],[7,8,23],[8,9,22]],s=S[m];return '<strong>Zon in '+Z[s[0]]+'</strong> ('+T[s[0]]+')<br>Vanaf '+s[2]+' '+M[m].toLowerCase()+': <strong>'+Z[s[1]]+'</strong> ('+T[s[1]]+')';}
+function drawBack(el,p){const cx=150,cy=112,R=84,I=['Zo','Mo','Me','Ve','Ma','Ju','Sa'];let g='<circle cx="'+cx+'" cy="'+cy+'" r="'+R+'" fill="none" stroke="#9a958a" stroke-width="1.5"/>';
+ for(let k=0;k<12;k++){const a=k*Math.PI/6;g+='<text x="'+(cx+(R+14)*Math.cos(a))+'" y="'+(cy-(R+14)*Math.sin(a))+'" text-anchor="middle" dominant-baseline="central" font-size="11" fill="#6b675f" font-family="sans-serif">'+k+'</text>';}
+ B.forEach((b,i)=>{const a=p[i]*Math.PI/6,r=R-11*(i%3),x=cx+r*Math.cos(a),y=cy-r*Math.sin(a);g+='<line x1="'+cx+'" y1="'+cy+'" x2="'+x+'" y2="'+y+'" stroke="'+b[1]+'" stroke-width="1.5" opacity=".6"/>';});
+ g+='<circle cx="'+cx+'" cy="'+cy+'" r="10" fill="#378ADD" stroke="#0C447C"/>';
+ B.forEach((b,i)=>{const a=p[i]*Math.PI/6,r=R-11*(i%3),x=cx+r*Math.cos(a),y=cy-r*Math.sin(a);g+='<circle cx="'+x+'" cy="'+y+'" r="9" fill="'+b[1]+'" stroke="#00000066" stroke-width=".5"/><text x="'+x+'" y="'+y+'" text-anchor="middle" dominant-baseline="central" font-size="9" font-weight="700" fill="'+(i==4?'#fff':'#25252A')+'" font-family="sans-serif">'+I[i]+'</text>';});
+ g+='<text x="150" y="232" text-anchor="middle" font-size="11" fill="#6b675f" font-family="sans-serif">0 is rechts, je telt tegen de klok in</text>';
+ el.innerHTML=g;}
+D.forEach((p,m)=>drawBack(document.getElementById('b'+m),p));
+let t=0,v=Array(7).fill(0);
+const mo=document.getElementById('mo'),sl=document.getElementById('sl'),rd=document.getElementById('rd');
+mo.innerHTML=M.map((m,i)=>'<button data-m="'+i+'" aria-pressed="'+(i==0)+'">'+m.slice(0,3)+'</button>').join('');
+sl.innerHTML=B.map((b,i)=>'<div class="sl"><label for="r'+i+'"><span class="chip" style="background:'+b[1]+'"></span>'+b[0]+'</label><input id="r'+i+'" type="range" min="0" max="12" step="0.1" value="0" data-i="'+i+'"><span id="v'+i+'">0,0</span></div>').join('');
+function upd(){draw(document.getElementById('s1'),v,true);let ok=0;
+ v.forEach((x,i)=>{let d=Math.abs(x-D[t][i]);d=Math.min(d,12-d);const g=d<=.3;ok+=g;document.getElementById('v'+i).innerHTML=f(x)+(g?' <span class="ok">✓</span>':'');document.getElementById('r'+i).value=x;});
+ rd.innerHTML=ok==7?'<strong>Klopt!</strong> Dit is de hemel van '+M[t].toLowerCase()+' 2027. Maan: '+phase(D[t])+'.':'<strong>'+M[t]+'</strong>: '+ok+' van 7 vormen staan goed. Een vinkje betekent dat de plek klopt.';}
+sl.oninput=e=>{const i=e.target.dataset.i;if(i!=null){v[i]=+e.target.value;upd();}};
+mo.onclick=e=>{const b=e.target.closest('button');if(b){t=+b.dataset.m;mo.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));v=Array(7).fill(0);upd();}};
+document.getElementById('show').onclick=()=>{v=[...D[t]];upd();};
+document.getElementById('clr').onclick=()=>{v=Array(7).fill(0);upd();};
+upd();
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
+ document.querySelectorAll('nav button').forEach(x=>x.setAttribute('aria-selected',x===b));
+ ['obj','kaart','dig'].forEach(id=>document.getElementById(id).hidden=id!==b.dataset.t);});
+</script>
+</body>
+</html>
