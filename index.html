@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kosmos Lamp</title>
+<meta name="description" content="Kosmos Lamp: volg de stand van zon, maan en planeten per maand en zie de kosmos verschijnen.">
+<style>
+:root{--bg:#E9E6E0;--ink:#25252A;--paper:#FBFAF7;--line:#C9C5BC;--accent:#B8482A;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1B1B1F;--ink:#EDEAE4;--paper:#26262B;--line:#3A3A40;--accent:#E07A55;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1B1B1F;--ink:#EDEAE4;--paper:#26262B;--line:#3A3A40;--accent:#E07A55;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:1000px;margin:0 auto;padding:24px 16px 48px}
+h1{font-size:2.2rem;line-height:1.1;margin:0 0 4px;letter-spacing:-.02em}
+h2{font-size:1.1rem;margin:0 0 8px}
+p{margin:0 0 12px;max-width:62ch}
+.grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:start;margin-top:16px}
+@media (max-width:760px){.grid{grid-template-columns:1fr}}
+svg{width:100%;height:auto;display:block}
+button{font:inherit;color:var(--ink)}
+.btn{border:2px solid var(--ink);background:transparent;padding:7px 13px;border-radius:999px;cursor:pointer}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.months{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:12px}
+.months button{border:2px solid var(--line);background:var(--paper);border-radius:8px;padding:6px 2px;cursor:pointer}
+.months button[aria-pressed="true"]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.sl{display:grid;grid-template-columns:100px 1fr 74px;align-items:center;gap:6px;margin:4px 0;font-size:.9rem}
+.sl input{width:100%;accent-color:var(--accent)}
+.sl small{display:block;opacity:.65;font-size:.72rem;line-height:1.1}
+.chip{display:inline-block;width:13px;height:13px;border-radius:50%;margin-right:6px;vertical-align:-1px;border:1px solid rgba(0,0,0,.3)}
+.ok{color:#2E8B57;font-weight:700}
+.read{background:var(--paper);border:2px solid var(--line);border-radius:12px;padding:12px 14px;margin:12px 0}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.nt{font-size:.85rem;opacity:.75}
+</style>
+</head>
+<body>
+<main>
+<h1>Kosmos Lamp</h1>
+<p>Kies een maand. Zet daarna elke planeet op het getal dat erbij hoort. </p>
+<div class="grid">
+<div>
+<svg id="sv" viewBox="0 0 600 270" role="img" aria-label="Jouw opstelling van de Kosmos Lamp"></svg>
+<p class="nt" style="margin-top:8px">De ringen onder de liniaal tonen waar elke vorm hoort te staan. Zet de gevulde stip in de ring.</p>
+</div>
+<div>
+<h2>Kies een maand</h2>
+<div class="months" id="mo"></div>
+<div id="sl"></div>
+<div class="read" id="rd" aria-live="polite"></div>
+<div class="row"><button class="btn" id="show">Toon oplossing</button><button class="btn" id="clr">Alles naar 0</button></div>
+</div>
+</div>
+<p class="nt" style="margin-top:24px">Standen zijn berekend voor de 1e van de maand in 2027 om 12:00 UTC, gezien vanaf de aarde. De liniaal van 0 tot 12 is de hemelcirkel rechtgetrokken, waarbij 12 en 0 op elkaar aansluiten. Zonnetekens komen uit de astrologie.</p>
+</main>
+<script>
+const B=[['Zon','#F36523','c',55],['Maan','#00A6C2','c',40],['Mercurius','#A275B2','p',70],['Venus','#F8B4D1','p',90],['Mars','#C02A6C','p',110],['Jupiter','#ECB11F','p',130],['Saturnus','#88B57F','p',150]];
+const M=['Januari','Februari','Maart','April','Mei','Juni','Juli','Augustus','September','Oktober','November','December'];
+const Z=['Ram','Stier','Tweelingen','Kreeft','Leeuw','Maagd','Weegschaal','Schorpioen','Boogschutter','Steenbok','Waterman','Vissen'];
+const D=[[9.3,7.0,9.3,7.8,5.3,4.9,0.3],[10.4,8.5,11.0,8.9,5.2,4.8,0.3],[11.3,8.8,10.7,10.0,4.9,4.6,0.4],[0.4,10.3,11.6,11.2,4.7,4.6,0.6],[1.4,11.3,1.5,0.4,4.8,4.6,0.7],[2.3,0.9,3.1,1.7,5.2,4.7,0.8],[3.3,2.1,2.9,2.9,5.7,4.8,0.9],[4.3,3.9,3.9,4.2,6.3,5.0,0.9],[5.3,5.6,5.9,5.5,7.0,5.3,0.9],[6.3,6.9,7.1,6.7,7.6,5.5,0.8],[7.3,8.5,6.7,8.0,8.4,5.7,0.8],[8.3,9.6,8.1,9.2,9.1,5.8,0.7]];
+const f=v=>v.toFixed(1).replace('.',',');
+function phase(p){const e=((p[1]-p[0])%12+12)%12;
+ return e<.5||e>11.5?'nieuwe maan':e<2.5?'wassende sikkel':e<3.5?'eerste kwartier':e<5.5?'wassende maan':e<6.5?'volle maan':e<8.5?'afnemende maan':e<9.5?'laatste kwartier':'afnemende sikkel';}
+function draw(el,p,tg){const X=30,W=540,U=45;let g='<defs><clipPath id="cw"><rect x="30" y="30" width="540" height="160" rx="6"/></clipPath></defs>';
+ g+='<rect x="8" y="8" width="584" height="254" rx="12" fill="#B58A5A"/><rect x="30" y="30" width="540" height="160" rx="6" fill="#FFF3D6"/><g clip-path="url(#cw)" style="isolation:isolate">';
+ B.forEach((b,i)=>{[-W,0,W].forEach(o=>{const cx=X+p[i]*U+o;
+  g+=b[2]=='c'?'<circle cx="'+cx+'" cy="110" r="'+b[3]+'" fill="'+b[1]+'" style="mix-blend-mode:multiply" opacity=".92"/>':'<rect x="'+(cx-35)+'" y="'+(110-b[3]/2)+'" width="70" height="'+b[3]+'" rx="16" fill="'+b[1]+'" style="mix-blend-mode:multiply" opacity=".92"/>';});});
+ g+='</g><rect x="30" y="30" width="540" height="160" rx="6" fill="none" stroke="#00000066" stroke-width="3"/>';
+ for(let i=0;i<=12;i++)g+='<line x1="'+(X+i*U)+'" x2="'+(X+i*U)+'" y1="198" y2="212" stroke="#25252A" stroke-width="2"/><text x="'+(X+i*U)+'" y="230" text-anchor="middle" font-size="14" fill="#25252A" font-family="sans-serif">'+i+'</text>';
+ B.forEach((b,i)=>{g+='<circle cx="'+(X+tg[i]*U)+'" cy="246" r="8" fill="none" stroke="'+b[1]+'" stroke-width="2.5"/>';});
+ B.forEach((b,i)=>{g+='<circle cx="'+(X+p[i]*U)+'" cy="246" r="4.5" fill="'+b[1]+'" stroke="#25252A" stroke-width="1"/>';});
+ el.innerHTML=g;}
+let t=0,v=Array(7).fill(0);
+const sv=document.getElementById('sv'),mo=document.getElementById('mo'),sl=document.getElementById('sl'),rd=document.getElementById('rd');
+mo.innerHTML=M.map((m,i)=>'<button data-m="'+i+'" aria-pressed="'+(i==0)+'">'+m.slice(0,3)+'</button>').join('');
+sl.innerHTML=B.map((b,i)=>'<div class="sl"><label for="r'+i+'"><span class="chip" style="background:'+b[1]+'"></span>'+b[0]+'</label><input id="r'+i+'" type="range" min="0" max="12" step="0.1" value="0" data-i="'+i+'"><span id="v'+i+'"></span></div>').join('');
+function upd(){draw(sv,v,D[t]);let ok=0;
+ v.forEach((x,i)=>{let d=Math.abs(x-D[t][i]);d=Math.min(d,12-d);const g=d<=.3;ok+=g;
+  document.getElementById('v'+i).innerHTML=f(x)+(g?' <span class="ok">✓</span>':'')+'<small>doel '+f(D[t][i])+'</small>';
+  document.getElementById('r'+i).value=x;});
+ rd.innerHTML=ok==7?'<strong>Klopt!</strong> Dit is de hemel van '+M[t].toLowerCase()+' 2027. De maan is een '+phase(D[t])+' en de zon staat in '+Z[Math.floor(D[t][0])]+'.':'<strong>'+M[t]+'</strong>: '+ok+' van 7 vormen staan goed. Een vinkje betekent dat de plek klopt.';}
+sl.oninput=e=>{const i=e.target.dataset.i;if(i!=null){v[i]=+e.target.value;upd();}};
+mo.onclick=e=>{const b=e.target.closest('button');if(b){t=+b.dataset.m;mo.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));v=Array(7).fill(0);upd();}};
+document.getElementById('show').onclick=()=>{v=[...D[t]];upd();};
+document.getElementById('clr').onclick=()=>{v=Array(7).fill(0);upd();};
+upd();
+</script>
+</body>
+</html>
